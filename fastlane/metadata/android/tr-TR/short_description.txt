@@ -1,0 +1,1 @@
+Rootlu Android cihazı fiziksel USB HID klavye, fare ve kumandaya dönüştürün.

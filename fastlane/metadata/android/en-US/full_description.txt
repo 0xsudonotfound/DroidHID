@@ -1,0 +1,15 @@
+DroidHID turns your rooted Android smartphone or tablet into a genuine hardware USB Keyboard, Mouse, and Consumer Media Controller over a physical USB cable using Linux ConfigFS USB Gadget (/dev/hidg*).
+
+No host-side software, Bluetooth pairing, Wi-Fi connections, or specialized drivers are required. DroidHID is recognized immediately by Windows, Linux, macOS, Android tablets, Smart TVs, and BIOS/UEFI pre-boot environments as standard plug-and-play hardware.
+
+Features:
+- Direct Hardware Emulation: Keyboard (hidg0), Mouse (hidg1), and Consumer Media (hidg2).
+- Crash-Resilient USB Lifecycle: On-demand atomic write model prevents kernel panics when unplugging the USB cable.
+- Multi-Touch Trackpad: 1-finger tracking, tap-to-click, edge scrolling, 2-finger scroll & right-click, 3-finger OS window gestures.
+- International Keyboard Engine: Turkish Q, Turkish F, Azerbaijani, English (US/UK), German, French, Spanish, and Russian layouts with full AltGr support.
+- Fn Multimedia Layer: Mute, Volume Down/Up, Previous, Play/Pause, Next.
+- Multi-Language UI: Available in Turkish, Azerbaijani, English, Russian, Spanish, German, and French.
+
+Requirements:
+- Rooted Android 7.0+ (Magisk, KernelSU, or APatch).
+- Linux kernel with CONFIG_USB_CONFIGFS_F_HID support.

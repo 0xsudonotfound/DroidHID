@@ -1,0 +1,15 @@
+DroidHID, root erişimine sahip Android telefon veya tabletinizi standart bir USB veri kablosu üzerinden gerçek bir donanım USB Klavyesi, Faresi ve Medya Kumandasına dönüştürür. Linux ConfigFS USB Gadget (/dev/hidg*) altyapısını kullanır.
+
+Hedef cihazda ek bir yazılım, sürücü, Bluetooth eşleştirmesi veya Wi-Fi bağlantısı gerektirmez. Windows, Linux, macOS, Android tabletler, Akıllı TV'ler ve hatta BIOS/UEFI ekranlarında tak-çalıştır donanım olarak anında algılanır.
+
+Özellikler:
+- Doğrudan Donanım Öykünmesi: Klavye (hidg0), Fare (hidg1) ve Medya Kontrol (hidg2).
+- Kablo Çıkarma Güvenliği: Atomik yazma mimarisi sayesinde USB kablosu çekildiğinde cihaz donmaz veya recovery moduna düşmez.
+- Çoklu Dokunmatik Touchpad: Tek parmak imleç, sağ kenar kaydırma, çift parmak kaydırma ve sağ tık, üç parmak masaüstü/pencere kısayolları.
+- Uluslararası Klavye Düzenleri: Türkçe Q, Türkçe F, Azerbaycan Dili, İngilizce (US/UK), Almanca, Fransızca, İspanyolca ve Rusça düzenleri ile tam AltGr desteği.
+- Fn Medya Tuşları: Sesi kapatma, ses açma/kısma, önceki parça, oynat/duraklat, sonraki parça.
+- 7 Dilde Arayüz Desteği: Türkçe, Azerbaycan Dili, İngilizce, Rusça, İspanyolca, Almanca ve Fransızca.
+
+Gereksinimler:
+- Root erişimine sahip Android 7.0+ cihaz (Magisk, KernelSU veya APatch).
+- CONFIG_USB_CONFIGFS_F_HID desteği açık Linux çekirdeği.
