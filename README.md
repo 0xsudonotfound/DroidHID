@@ -13,7 +13,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0-8B5CF6?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![UI](https://img.shields.io/badge/UI-Jetpack%20Compose%20M3-06B6D4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Latency](https://img.shields.io/badge/Latency-Sub--Millisecond-059669?style=for-the-badge)](#technical-architecture)
-[![License](https://img.shields.io/badge/License-Apache%202.0-64748B?style=for-the-badge)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-64748B?style=for-the-badge)](LICENSE)
 
 <br/>
 
