@@ -183,4 +183,4 @@ DroidHID, root erişimine sahip Android cihazınızı USB kablosu üzerinden bil
 
 ## License
 
-This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for full details.
+This project is licensed under the GNU GENERAL PUBLIC LICENSE Version 3. See the [LICENSE](LICENSE) file for full details.
