@@ -313,13 +313,20 @@ fun UsbStatusDialog(
 
                         FilledTonalButton(
                             onClick = {
+                                isChecking = true
                                 scope.launch {
-                                    withContext(Dispatchers.IO) {
+                                    val (ok, msg) = withContext(Dispatchers.IO) {
                                         HidGadgetManager.enableConfigFsHid()
                                     }
-                                    hidWriter.refreshStreams()
+                                    kotlinx.coroutines.delay(600)
+                                    hidWriter.refreshStreams {
+                                        isChecking = false
+                                    }
+                                    testResultSuccess = ok
+                                    testResultText = msg.lines().lastOrNull { it.isNotBlank() } ?: msg
                                 }
                             },
+                            enabled = !isChecking,
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(12.dp)
                         ) {

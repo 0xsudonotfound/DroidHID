@@ -40,19 +40,29 @@ fun TerminalConsoleDialog(
 
     var logList by remember {
         val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
-        mutableStateOf(
-            if (initialLogs.isNotEmpty()) listOf(initialLogs)
-            else listOf("[$time] [SYSTEM] DroidHID started.", "[$time] [USB] /dev/hidg0 & /dev/hidg1 active.")
-        )
+        val writer = com.snf.droidhid.hid.HidWriter.instance
+        val statusLine = "[$time] [STATUS] Connected=${writer.isConnected}, KB=${writer.isKeyboardOpen}, MS=${writer.isMouseOpen}, Consumer=${writer.isConsumerOpen}, Cable=${writer.isUsbPhysicallyConnected}"
+        val savedLogs = com.snf.droidhid.hid.HidGadgetManager.lastConsoleLog
+        val combined = buildList {
+            add("[$time] [SYSTEM] DroidHID Console")
+            add(statusLine)
+            if (initialLogs.isNotBlank()) add(initialLogs)
+            else if (savedLogs.isNotBlank()) addAll(savedLogs.lines())
+        }
+        mutableStateOf(combined)
     }
 
     fun fetchSystemLogs() {
         scope.launch {
             val result = withContext(Dispatchers.IO) {
-                Shell.cmd("dmesg | tail -n 25").exec()
+                if (com.snf.droidhid.hid.HidGadgetManager.hasRootAccess()) {
+                    Shell.cmd("ls -lZ /dev/hidg* 2>&1; cat /config/usb_gadget/g1/UDC 2>/dev/null; dmesg | grep -iE 'hid|dwc3|gadget' | tail -n 20").exec()
+                } else {
+                    null
+                }
             }
             val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
-            val lines = result.out.map { "[$time] $it" }
+            val lines = result?.out?.map { "[$time] $it" } ?: listOf("[$time] [ERROR] Root access not granted.")
             logList = logList + lines
             scrollState.animateScrollTo(scrollState.maxValue)
         }

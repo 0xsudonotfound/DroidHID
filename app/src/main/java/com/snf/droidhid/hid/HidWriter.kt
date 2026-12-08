@@ -68,22 +68,22 @@ class HidWriter {
             val csFile = File(consumerDevice)
 
             if (!kbFile.exists() || !msFile.exists()) {
-                if (Shell.isAppGrantedRoot() == true) {
+                if (HidGadgetManager.hasRootAccess()) {
                     HidGadgetManager.enableConfigFsHid()
                 }
             }
 
-            if (kbFile.exists() && msFile.exists() && !kbFile.canWrite()) {
-                try {
-                    Shell.cmd(
-                        "chmod 666 $keyboardDevice $mouseDevice $consumerDevice 2>/dev/null || true",
-                        "chcon u:object_r:device:s0 $keyboardDevice $mouseDevice $consumerDevice 2>/dev/null || true",
-                        "magiskpolicy --live \"allow untrusted_app* device chr_file *\" 2>/dev/null || true",
-                        "magiskpolicy --live \"allow untrusted_app* * chr_file *\" 2>/dev/null || true",
-                        "magiskpolicy --live \"permissive untrusted_app_34\" 2>/dev/null || true",
-                        "magiskpolicy --live \"permissive untrusted_app\" 2>/dev/null || true"
-                    ).exec()
-                } catch (_: Exception) {}
+            if (kbFile.exists() && msFile.exists() && (!kbFile.canWrite() || !msFile.canWrite())) {
+                if (HidGadgetManager.hasRootAccess()) {
+                    try {
+                        Shell.cmd(
+                            "chmod 666 $keyboardDevice $mouseDevice $consumerDevice 2>/dev/null || true",
+                            "chcon u:object_r:device:s0 $keyboardDevice $mouseDevice $consumerDevice 2>/dev/null || true",
+                            "APP_DOMAIN=\$(ps -AZ 2>/dev/null | grep com.snf.droidhid | head -n 1 | cut -d: -f3)",
+                            "for DOM in \$APP_DOMAIN untrusted_app untrusted_app_25 untrusted_app_27 untrusted_app_29 untrusted_app_30 untrusted_app_32 untrusted_app_34 untrusted_app_35; do [ -n \"\$DOM\" ] && magiskpolicy --live \"allow \$DOM device chr_file { read write open getattr ioctl append }\" 2>/dev/null || true; [ -n \"\$DOM\" ] && supolicy --live \"allow \$DOM device chr_file { read write open getattr ioctl append }\" 2>/dev/null || true; done"
+                        ).exec()
+                    } catch (_: Exception) {}
+                }
             }
 
             isKeyboardOpen = kbFile.exists() && kbFile.canWrite()
